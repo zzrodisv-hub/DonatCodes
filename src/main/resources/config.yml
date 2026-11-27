@@ -41,7 +41,6 @@ messages:
 
     <gold>Коды
     <gold>Коды
-    <yellow>/code create <название> <riliks|donate> <значение> [лимит] <gray>- создать код
-    <yellow>/code reload <gray>- перезагрузить конфиг и коды
-    <yellow>/code <название> <gray>- активировать код
-  usage-player: "<red>Использование: /code <код>"
+    <yellow>/donatcodes:code create <название> <riliks|donate> <значение> [лимит] <gray>- создать код
+    <yellow>/donatcodes:code reload <gray>- перезагрузить конфиг и коды
+  usage-player: "<red>Использование: /code <название>"

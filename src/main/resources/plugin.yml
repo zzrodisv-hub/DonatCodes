@@ -6,5 +6,12 @@ author: zrodisv
 
 commands:
   code:
-    description: Управление и активация кодов
-    aliases: [redeem, promo]
+    description: Активация промокодов
+  donatcodes:
+    description: Управление донат-кодами
+    permission: donatcodes.admin
+
+permissions:
+  donatcodes.admin:
+    description: Доступ к созданию и перезагрузке кодов
+    default: op

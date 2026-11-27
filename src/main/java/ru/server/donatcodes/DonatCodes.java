@@ -25,6 +25,12 @@ public class DonatCodes extends JavaPlugin {
             getCommand("code").setTabCompleter(codeCmd);
         }
 
+        DonatCodesCommand adminCmd = new DonatCodesCommand(this);
+        if (getCommand("donatcodes") != null) {
+            getCommand("donatcodes").setExecutor(adminCmd);
+            getCommand("donatcodes").setTabCompleter(adminCmd);
+        }
+
         getLogger().info("DonatCodes успешно запущен! Автор: " + getDescription().getAuthors());
     }
 
