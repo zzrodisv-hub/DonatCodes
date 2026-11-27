@@ -1,0 +1,20 @@
+rewards:
+  riliks:
+    - "eco give %player% %value%"
+  donate:
+    - "lp user %player% parent add %value%"
+
+defaults:
+  max-uses: 1
+
+messages:
+  prefix: "<gradient:#ff9900:#ff5500><bold>DonatCodes</bold></gradient> <dark_gray>» <white>"
+  no-permission: "<red>У вас нет прав на использование этой команды!"
+  reload: "<green>Конфигурация и база кодов успешно перезагружены!"
+  code-created: "<green>Код <yellow>%code% <green>успешно создан! Тип: <aqua>%type%<green>, Награда: <gold>%value%"
+  code-exists: "<red>Код с таким названием уже существует!"
+  code-not-found: "<red>Такого промокода не существует или он закончился!"
+  already-used: "<red>Вы уже активировали этот промокод!"
+  redeem-success: "<green>Вы успешно активировали код <yellow>%code%<green>!"
+  usage-admin: "<red>Использование: /donatcodes:code <create|reload> [название] [riliks|donate] [значение]"
+  usage-player: "<red>Использование: /redeem <код>"

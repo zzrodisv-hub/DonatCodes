@@ -1,0 +1,18 @@
+name: DonatCodes
+version: 1.0.0
+main: ru.server.donatcodes.DonatCodes
+api-version: '1.21'
+author: Developer
+
+commands:
+  code:
+    description: Управление донат-кодами
+    permission: donatcodes.admin
+  redeem:
+    description: Активировать промокод
+    aliases: [promo, codeuse]
+
+permissions:
+  donatcodes.admin:
+    description: Доступ к созданию и перезагрузке кодов
+    default: op
