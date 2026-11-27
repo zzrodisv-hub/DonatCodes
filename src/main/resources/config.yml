@@ -28,7 +28,7 @@ defaults:
   max-uses: 1
 
 messages:
-  prefix: "<gradient:#ff9900:#ff5500><bold>DonatCodes</bold></gradient> <dark_gray>» <white>"
+  prefix: "<gold><bold>Код</bold></gold> <dark_gray>» <white>"
   no-permission: "<red>У вас нет прав на использование этой команды!"
   reload: "<green>Конфигурация и база кодов успешно перезагружены!"
   code-created: "<green>Код <yellow>%code% <green>успешно создан! Тип: <aqua>%type%<green>, Награда: <gold>%value%"
@@ -43,4 +43,5 @@ messages:
     <gold>Коды
     <yellow>/code create <название> <riliks|donate> <значение> [лимит] <gray>- создать код
     <yellow>/code reload <gray>- перезагрузить конфиг и коды
-  usage-player: "<red>Использование: /redeem <код>"
+    <yellow>/code <название> <gray>- активировать код
+  usage-player: "<red>Использование: /code <код>"

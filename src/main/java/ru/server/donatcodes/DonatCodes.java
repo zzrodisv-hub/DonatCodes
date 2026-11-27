@@ -25,10 +25,6 @@ public class DonatCodes extends JavaPlugin {
             getCommand("code").setTabCompleter(codeCmd);
         }
 
-        if (getCommand("redeem") != null) {
-            getCommand("redeem").setExecutor(new RedeemCommand(this));
-        }
-
         getLogger().info("DonatCodes успешно запущен! Автор: " + getDescription().getAuthors());
     }
 
