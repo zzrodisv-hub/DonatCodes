@@ -20,12 +20,16 @@ public class DonatCodes extends JavaPlugin {
         createCodesFile();
 
         CodeCommand codeCmd = new CodeCommand(this);
-        getCommand("code").setExecutor(codeCmd);
-        getCommand("code").setTabCompleter(codeCmd);
+        if (getCommand("code") != null) {
+            getCommand("code").setExecutor(codeCmd);
+            getCommand("code").setTabCompleter(codeCmd);
+        }
 
-        getCommand("redeem").setExecutor(new RedeemCommand(this));
-        
-        getLogger().info("DonatCodes успешно запущен!");
+        if (getCommand("redeem") != null) {
+            getCommand("redeem").setExecutor(new RedeemCommand(this));
+        }
+
+        getLogger().info("DonatCodes успешно запущен! Автор: " + getDescription().getAuthors());
     }
 
     public void createCodesFile() {
@@ -65,5 +69,16 @@ public class DonatCodes extends JavaPlugin {
             }
         }
         sender.sendMessage(miniMessage.deserialize(prefix + msg));
+    }
+
+    public void sendMultilineMessage(org.bukkit.command.CommandSender sender, String configPath, String... replacements) {
+        String msg = getConfig().getString("messages." + configPath, configPath);
+
+        for (int i = 0; i < replacements.length; i += 2) {
+            if (i + 1 < replacements.length) {
+                msg = msg.replace(replacements[i], replacements[i + 1]);
+            }
+        }
+        sender.sendMessage(miniMessage.deserialize(msg));
     }
 }

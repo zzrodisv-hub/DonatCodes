@@ -2,7 +2,7 @@ name: DonatCodes
 version: 1.0.0
 main: ru.server.donatcodes.DonatCodes
 api-version: '1.21'
-author: Developer
+author: zrodisv
 
 commands:
   code:

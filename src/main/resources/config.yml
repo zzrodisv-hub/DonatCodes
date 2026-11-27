@@ -1,8 +1,28 @@
+# Команды, которые выполняются от консоли при активации кода.
+# Плейсхолдеры:
+# %player% - ник игрока
+# %value% - количество риликов или название доната
+
 rewards:
   riliks:
-    - "eco give %player% %value%"
+    - "p give %player% %value%"
   donate:
     - "lp user %player% parent add %value%"
+
+# Список разрешенных донат-групп для подсказок и проверки при создании кода
+donate-groups:
+  - dragon
+  - bull
+  - tiger
+  - rabbit
+  - bunny
+  - dmoder
+  - dadmin
+  - downer
+  - winter
+  - cobra
+  - hydra
+  - donat
 
 defaults:
   max-uses: 1
@@ -13,8 +33,14 @@ messages:
   reload: "<green>Конфигурация и база кодов успешно перезагружены!"
   code-created: "<green>Код <yellow>%code% <green>успешно создан! Тип: <aqua>%type%<green>, Награда: <gold>%value%"
   code-exists: "<red>Код с таким названием уже существует!"
+  invalid-donate: "<red>Неизвестная донат-группа! Доступные: <yellow>dragon, bull, tiger, rabbit, bunny, dmoder, dadmin, downer, winter, cobra, hydra, donat"
   code-not-found: "<red>Такого промокода не существует или он закончился!"
   already-used: "<red>Вы уже активировали этот промокод!"
   redeem-success: "<green>Вы успешно активировали код <yellow>%code%<green>!"
-  usage-admin: "<red>Использование: /donatcodes:code <create|reload> [название] [riliks|donate] [значение]"
+  usage-admin: |
+
+    <gold>Коды
+    <gold>Коды
+    <yellow>/code create <название> <riliks|donate> <значение> [лимит] <gray>- создать код
+    <yellow>/code reload <gray>- перезагрузить конфиг и коды
   usage-player: "<red>Использование: /redeem <код>"

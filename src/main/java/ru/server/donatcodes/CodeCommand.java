@@ -14,6 +14,11 @@ import java.util.List;
 
 public class CodeCommand implements CommandExecutor, TabCompleter {
 
+    private static final List<String> DEFAULT_DONATE_GROUPS = Arrays.asList(
+            "dragon", "bull", "tiger", "rabbit", "bunny",
+            "dmoder", "dadmin", "downer", "winter", "cobra", "hydra", "donat"
+    );
+
     private final DonatCodes plugin;
 
     public CodeCommand(DonatCodes plugin) {
@@ -28,7 +33,7 @@ public class CodeCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length == 0) {
-            plugin.sendMessage(sender, "usage-admin");
+            plugin.sendMultilineMessage(sender, "usage-admin");
             return true;
         }
 
@@ -40,17 +45,35 @@ public class CodeCommand implements CommandExecutor, TabCompleter {
 
         if (args[0].equalsIgnoreCase("create")) {
             if (args.length < 4) {
-                plugin.sendMessage(sender, "usage-admin");
+                plugin.sendMultilineMessage(sender, "usage-admin");
                 return true;
             }
 
             String codeName = args[1];
             String type = args[2].toLowerCase();
-            String value = args[3];
+            String value = args[3].toLowerCase();
 
             if (!type.equals("riliks") && !type.equals("donate")) {
-                plugin.sendMessage(sender, "usage-admin");
+                plugin.sendMultilineMessage(sender, "usage-admin");
                 return true;
+            }
+
+            if (type.equals("donate")) {
+                List<String> allowedGroups = plugin.getConfig().getStringList("donate-groups");
+                if (allowedGroups.isEmpty()) {
+                    allowedGroups = DEFAULT_DONATE_GROUPS;
+                }
+                boolean matches = false;
+                for (String group : allowedGroups) {
+                    if (group.equalsIgnoreCase(value)) {
+                        matches = true;
+                        break;
+                    }
+                }
+                if (!matches) {
+                    plugin.sendMessage(sender, "invalid-donate");
+                    return true;
+                }
             }
 
             if (plugin.getCodesConfig().contains("codes." + codeName)) {
@@ -80,7 +103,7 @@ public class CodeCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        plugin.sendMessage(sender, "usage-admin");
+        plugin.sendMultilineMessage(sender, "usage-admin");
         return true;
     }
 
@@ -99,13 +122,17 @@ public class CodeCommand implements CommandExecutor, TabCompleter {
         }
         if (args.length == 4 && args[0].equalsIgnoreCase("create")) {
             if (args[2].equalsIgnoreCase("riliks")) {
-                return Arrays.asList("100", "500", "1000");
+                return filter(Arrays.asList("100", "500", "1000"), args[3]);
             } else if (args[2].equalsIgnoreCase("donate")) {
-                return Arrays.asList("vip", "premium", "legend");
+                List<String> groups = plugin.getConfig().getStringList("donate-groups");
+                if (groups.isEmpty()) {
+                    groups = DEFAULT_DONATE_GROUPS;
+                }
+                return filter(groups, args[3]);
             }
         }
         if (args.length == 5 && args[0].equalsIgnoreCase("create")) {
-            return Arrays.asList("1", "5", "10", "100");
+            return filter(Arrays.asList("1", "5", "10", "100"), args[4]);
         }
         return Collections.emptyList();
     }
