@@ -64,6 +64,9 @@ public class DonatCodes extends JavaPlugin {
     public void sendMessage(org.bukkit.command.CommandSender sender, String configPath, String... replacements) {
         String prefix = getConfig().getString("messages.prefix", "");
         String msg = getConfig().getString("messages." + configPath, configPath);
+        if (msg == null || msg.isEmpty()) {
+            return;
+        }
 
         for (int i = 0; i < replacements.length; i += 2) {
             if (i + 1 < replacements.length) {
@@ -75,6 +78,9 @@ public class DonatCodes extends JavaPlugin {
 
     public void sendMultilineMessage(org.bukkit.command.CommandSender sender, String configPath, String... replacements) {
         String msg = getConfig().getString("messages." + configPath, configPath);
+        if (msg == null || msg.isEmpty()) {
+            return;
+        }
 
         for (int i = 0; i < replacements.length; i += 2) {
             if (i + 1 < replacements.length) {

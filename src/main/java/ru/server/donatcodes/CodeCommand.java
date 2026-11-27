@@ -9,7 +9,6 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -75,16 +74,6 @@ public class CodeCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (args.length == 1 && plugin.getCodesConfig().getConfigurationSection("codes") != null) {
-            List<String> codes = new ArrayList<>(plugin.getCodesConfig().getConfigurationSection("codes").getKeys(false));
-            List<String> result = new ArrayList<>();
-            for (String code : codes) {
-                if (code.toLowerCase().startsWith(args[0].toLowerCase())) {
-                    result.add(code);
-                }
-            }
-            return result;
-        }
         return Collections.emptyList();
     }
 }
